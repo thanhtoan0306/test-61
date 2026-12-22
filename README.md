@@ -2,7 +2,14 @@
 
 Mở [index.html](index.html) bằng trình duyệt hỗ trợ WebGL 2 để xem robot 3D ngoại tuyến. Tệp này luôn chứa bản mới nhất. [VERSION](VERSION) ghi số phiên bản đang dùng.
 
-Kéo để xoay mô hình, cuộn để thu phóng và bấm **R** để về góc nhìn ban đầu.
+## V5 · Ngồi vào bàn và gõ laptop
+
+Robot tự ngồi xuống và đưa tay lên bàn phím. Sau đoạn mở đầu, cảnh gõ được lặp lại. Bấm **R** để phát lại từ đầu.
+
+- Bấm **1** để xem toàn cảnh, **2** để xem bàn tay, **3** để nhìn xuống bàn phím hoặc **4** để quan sát đầu ngón từ phía màn hình laptop.
+- Chọn **Đầu ngón** và bấm **1×** hai lần để xem chậm ở **0,25×**. Đèn trên ngón tay và phím đang nhấn cùng sáng màu cam.
+- Kéo thanh thời gian để tua. Kéo trên khung hình để xoay và cuộn để thu phóng.
+- Chọn **Mô hình** để trở lại chế độ xem robot. Dùng **Prev** và **Next** để chuyển giữa các phiên bản.
 
 ## Cập nhật phiên bản
 
