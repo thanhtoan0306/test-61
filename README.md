@@ -4,6 +4,8 @@ Mở [index.html](index.html) bằng trình duyệt hỗ trợ WebGL 2 để xem
 
 ## V5 · Ngồi vào bàn và gõ laptop
 
+Trong bản V5 đã chỉnh tư thế, khuỷu tay có khoảng hở với thân, cẳng tay gần ngang và cổ tay thẳng theo cẳng tay. Mở [V5 ban đầu](TEST-61-V5-original.html) để đối chiếu.
+
 Robot tự ngồi xuống và đưa tay lên bàn phím. Sau đoạn mở đầu, cảnh gõ được lặp lại. Bấm **R** để phát lại từ đầu.
 
 - Bấm **1** để xem toàn cảnh, **2** để xem bàn tay, **3** để nhìn xuống bàn phím hoặc **4** để quan sát đầu ngón từ phía màn hình laptop.
