@@ -2,7 +2,9 @@
 
 Mở [index.html](index.html) bằng trình duyệt hỗ trợ WebGL 2 để xem robot 3D ngoại tuyến. Tệp này luôn chứa bản mới nhất. [VERSION](VERSION) ghi số phiên bản đang dùng.
 
-## V7 · Neural Lab
+## V8 · Neural Lab
+
+Giao diện chỉ hiển thị bản mới nhất. Chọn **Mô hình** để khám phá robot và **Làm việc** để trở về hoạt ảnh.
 
 Cảnh dài 60 giây bắt đầu khi TEST-61 đã ngồi vào bàn. Robot nhập lệnh, xoay cần điều khiển và bấm nút. Màn hình mô phỏng hai lần xử lý `rawcap001.dat`. Lần đầu báo lỗi. Lần thứ hai cảnh báo quá nhiệt rồi trả kết quả. Các lệnh có dấu nhắc `tty02 $` là nội dung viết thêm cho những đoạn chỉ thấy tay gõ. Mọi lệnh chỉ hiển thị trong hoạt ảnh.
 
@@ -11,7 +13,11 @@ Cảnh dài 60 giây bắt đầu khi TEST-61 đã ngồi vào bàn. Robot nhậ
 - Từ **00:29** đến **00:45**, sáu lệnh phụ hiện từng ký tự và trả kết quả sau khi nhấn Enter. Chọn **Cả hai** để xem tay và chữ cùng lúc, hoặc **Màn hình** để đọc lại lịch sử lệnh.
 - Tua đến **00:08** để nghe báo lỗi, **00:14** để xem thao tác trên cần, **00:27** để xem lệnh chạy lại, **00:34** để nghe cảnh báo nhiệt và **00:45** để thấy kết quả. Bấm **1×** hai lần để xem ở tốc độ **0,25×**.
 - Chọn **Auto** và phát từ **00:49** ở tốc độ **1×** để nghe TEST-61 nói “That’s it” rồi “That’s me” ở giây 50 và 56. Dải đèn trên mặt robot chuyển động theo biên độ của giọng tổng hợp.
-- Muốn xem cảnh kéo ghế, chọn **V6** hoặc mở [bản V6 ngoại tuyến](TEST-61-V6.html).
+
+<details>
+<summary>Các bản lưu và hướng dẫn cũ</summary>
+
+Mở [V7](TEST-61-V7.html) để dùng bộ chọn phiên bản cũ hoặc [V6](TEST-61-V6.html) để xem cảnh kéo ghế.
 
 ## V6 · Kéo ghế, ngồi xuống và đặt tay lên bàn phím
 
@@ -27,6 +33,8 @@ Bấm **R** để phát lại từ đầu, rồi bấm **2** để theo dõi bà
 ## V5 · Ngồi vào bàn và gõ laptop
 
 Chọn **V5** để đối chiếu chuyển động hoặc mở [V5 đã chỉnh tư thế](TEST-61-V5.html) và [V5 ban đầu](TEST-61-V5-original.html) riêng biệt.
+
+</details>
 
 ## Cập nhật phiên bản
 
