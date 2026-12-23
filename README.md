@@ -4,7 +4,7 @@ Mở [index.html](index.html) bằng trình duyệt hỗ trợ WebGL 2 để xem
 
 ## V8 · Neural Lab
 
-Giao diện chỉ hiển thị bản mới nhất. Chọn **Mô hình** để khám phá robot và **Làm việc** để trở về hoạt ảnh.
+Trang mở ở **T-pose** tĩnh, nhìn chính diện toàn thân. Kéo để xoay và cuộn để thu phóng. Nhấn **Play scene** để phát từ đầu hoặc **T-pose** để trở về mô hình tĩnh. Trong cảnh, cuộn xuống hoặc bấm **−** để lùi từ góc cận ra toàn thân. Nhấn **Auto** để tiếp tục đổi góc tự động.
 
 Cảnh dài 60 giây bắt đầu khi TEST-61 đã ngồi vào bàn. Robot nhập lệnh, xoay cần điều khiển và bấm nút. Màn hình mô phỏng hai lần xử lý `rawcap001.dat`. Lần đầu báo lỗi. Lần thứ hai cảnh báo quá nhiệt rồi trả kết quả. Các lệnh có dấu nhắc `tty02 $` là nội dung viết thêm cho những đoạn chỉ thấy tay gõ. Mọi lệnh chỉ hiển thị trong hoạt ảnh.
 
