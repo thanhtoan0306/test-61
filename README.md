@@ -2,6 +2,15 @@
 
 Mở [index.html](index.html) bằng trình duyệt hỗ trợ WebGL 2 để xem robot 3D ngoại tuyến. Tệp này luôn chứa bản mới nhất. [VERSION](VERSION) ghi số phiên bản đang dùng.
 
+## V7 · Neural Lab
+
+Cảnh dài 60 giây bắt đầu khi TEST-61 đã ngồi vào bàn. Robot gõ bảy lệnh, xoay cần điều khiển và bấm nút để điều chỉnh bản đồ dữ liệu. Màn hình laptop mô phỏng tiến trình xử lý, cảnh báo nhiệt và kết quả. Mọi nội dung và tiếng gõ được tạo tại chỗ, không cần mạng.
+
+- Bấm **R** để phát từ đầu với góc máy tự động. Dùng **Space** để dừng hoặc tiếp tục khi con trỏ ở trên cảnh 3D. Bấm **M** hoặc nút loa để bật và tắt tiếng gõ. Trình duyệt cần một lần tương tác để phát âm thanh.
+- Bấm **2** để theo dõi bàn tay, **5** để đọc màn hình hoặc **6** để xem cả hai. Chọn **Auto** để trở lại các góc quay theo trình tự.
+- Tua đến **00:14** để xem thao tác trên cần và nút, **00:35** để xem cảnh báo nhiệt hoặc **00:52** để xem robot xoay bản đồ. Bấm **1×** hai lần để xem ở tốc độ **0,25×**.
+- Muốn xem cảnh kéo ghế, chọn **V6** hoặc mở [bản V6 ngoại tuyến](TEST-61-V6.html).
+
 ## V6 · Kéo ghế, ngồi xuống và đặt tay lên bàn phím
 
 Robot khuỵu gối, nắm hai tay cầm và kéo ghế lại gần. Sau khi ngồi xuống, robot bước từng chân để đưa ghế vào bàn, nhả từng tay rồi đặt các ngón lên hàng phím cơ sở. Sau đoạn mở đầu, cảnh gõ được lặp lại.
