@@ -4,11 +4,12 @@ Mở [index.html](index.html) bằng trình duyệt hỗ trợ WebGL 2 để xem
 
 ## V7 · Neural Lab
 
-Cảnh dài 60 giây bắt đầu khi TEST-61 đã ngồi vào bàn. Robot gõ bảy lệnh, xoay cần điều khiển và bấm nút để điều chỉnh bản đồ dữ liệu. Màn hình laptop mô phỏng tiến trình xử lý, cảnh báo nhiệt và kết quả. Mọi nội dung và tiếng gõ được tạo tại chỗ, không cần mạng.
+Cảnh dài 60 giây bắt đầu khi TEST-61 đã ngồi vào bàn. Robot nhập lệnh, xoay cần điều khiển và bấm nút. Màn hình mô phỏng hai lần xử lý `rawcap001.dat`. Lần đầu báo lỗi. Lần thứ hai cảnh báo quá nhiệt rồi trả kết quả. Các lệnh bổ sung trong cửa sổ `tty02` được viết riêng cho những đoạn cận cảnh tay gõ. Mọi lệnh chỉ hiển thị trong hoạt ảnh.
 
-- Bấm **R** để phát từ đầu với góc máy tự động. Dùng **Space** để dừng hoặc tiếp tục khi con trỏ ở trên cảnh 3D. Bấm **M** hoặc nút loa để bật và tắt tiếng gõ. Trình duyệt cần một lần tương tác để phát âm thanh.
+- Bấm **R** để phát từ đầu với góc máy tự động. Dùng **Space** để dừng hoặc tiếp tục khi con trỏ ở trên cảnh 3D. Bấm **M** hoặc nút loa để bật và tắt tiếng gõ, tiếng bíp và giọng máy. Trình duyệt cần một lần tương tác để phát âm thanh. Tất cả âm thanh đều chạy ngoại tuyến.
 - Bấm **2** để theo dõi bàn tay, **5** để đọc màn hình hoặc **6** để xem cả hai. Chọn **Auto** để trở lại các góc quay theo trình tự.
-- Tua đến **00:14** để xem thao tác trên cần và nút, **00:35** để xem cảnh báo nhiệt hoặc **00:52** để xem robot xoay bản đồ. Bấm **1×** hai lần để xem ở tốc độ **0,25×**.
+- Tua đến **00:08** để nghe báo lỗi, **00:14** để xem thao tác trên cần, **00:27** để xem lệnh chạy lại, **00:34** để nghe cảnh báo nhiệt và **00:45** để thấy kết quả. Bấm **1×** hai lần để xem ở tốc độ **0,25×**.
+- Chọn **Auto** và phát từ **00:49** ở tốc độ **1×** để nghe TEST-61 nói “That’s it” rồi “That’s me” ở giây 50 và 56. Dải đèn trên mặt robot chuyển động theo biên độ của giọng tổng hợp.
 - Muốn xem cảnh kéo ghế, chọn **V6** hoặc mở [bản V6 ngoại tuyến](TEST-61-V6.html).
 
 ## V6 · Kéo ghế, ngồi xuống và đặt tay lên bàn phím
