@@ -4250,14 +4250,14 @@ function makeSession(laptop) {
   };
   const main=takes.flatMap(pass=>[[pass.start,pass.captured,capturePath],[pass.run,pass.sent,runProgram]]);
   const extra=[
-    [8.81,10.63,'trace rawcap001.dat','incomplete stream'],
-    [17.95,19.01,'reset link','ready'],
-    [29.07,30.96,'watch worker queue','all cores busy'],
-    [31.32,33.53,'inspect thermal state','threshold reached'],
-    [35.45,37.24,'cooling set maximum','fan duty 100%'],
-    [37.74,40.21,'verify rawcap001.dat','stream intact'],
-    [40.68,42.55,'resume worker pool','running'],
-    [42.96,44.61,'sync field cache','cache ready']
+    [8.81,10.63,'trace rawcap001.dat','rawcap001.dat: missing block 0x3F'],
+    [17.95,19.01,'reset link','link restored / capture ready'],
+    [29.07,30.96,'watch worker queue','12/12 cores busy   31 blocks pending'],
+    [31.32,33.53,'inspect thermal state','core 03: 96.2 C    thermal limit: 95 C'],
+    [35.45,37.24,'cooling set maximum','fans: 6400 rpm     core 03: 78.4 C'],
+    [37.74,40.21,'verify rawcap001.dat','rawcap001.dat: 4096 blocks verified'],
+    [40.68,42.55,'resume worker pool','12 workers online   queue drained'],
+    [42.96,44.61,'sync field cache','4096 nodes written   cache synced']
   ];
   for(const [start,end,text,reply] of [...main,...extra]){
       const base=text.toLowerCase().replace('|','\\');
@@ -4284,7 +4284,7 @@ function makeSession(laptop) {
         }
         return {...k,t};
       });
-      commands.push({text,start,end,strokes});
+      commands.push({text,start,end,strokes,reply});
       events.push(...strokes);
     }
   for(const pass of takes){
@@ -4296,13 +4296,15 @@ function makeSession(laptop) {
     if(pass.warning)signals.push({t:pass.warning,tone:'hot'});
     if(pass.done)signals.push({t:pass.done,tone:'done'});
   }
-  // Hotkeys on the free hand affect the controller only, never the prompt.
+  // Movement keys update the live view separately from the command stream.
+  const controls=[];
   for(const [at,pattern] of [[12.52,'wdds'],[14.88,'aasd'],[51.1,'ddsa'],[53.14,'wwda']]){
-    for(const [j,key] of qg(laptop,pattern).events.entries())events.push({...key,t:at+j*.143});
+    for(const [j,key] of qg(laptop,pattern).events.entries())controls.push({...key,t:at+j*.143});
   }
+  events.push(...controls);
   events.sort((a,b)=>a.t-b.t);
   const clicks=[...events,...signals,...[14.55,16.29,54.1].map(t=>({t,pad:true}))].sort((a,b)=>a.t-b.t);
-  return {commands,events,clicks};
+  return {commands,events,clicks,controls};
 }
 
 // Interpolate between successive targets of the SAME hand, without pulling
@@ -4500,7 +4502,9 @@ function glassSurface(){
   }
   return canvas;
 }
-function terminalText(p,session,ctrl,t){
+// Rebuild the ordered transcript from the same strokes that drive the rig.
+// A seek can land between any two letters, including after Enter.
+function terminalRows(session,t){
   const paper='#d4e7f4',amber='#e2c49a',warn='#ea5352',dim='#a6becc';
   const rows=[];
   const print=(str,color=amber)=>rows.push({str,color});
@@ -4513,6 +4517,13 @@ function terminalText(p,session,ctrl,t){
   const take=t>=takes[1].start-.1?1:0;
   const pass=takes[take],a=session.commands[2*take],b=session.commands[2*take+1];
   const dt=t-pass.captured;
+  // Retain the reset acknowledgement until the capture utility takes over.
+  if(take===1&&dt<0){
+    const reset=session.commands.find(line=>line.text==='reset link');
+    type(reset,'tty02 $ ');
+    if(t>=reset.end+.046)print(reset.reply);
+    print('');
+  }
   type(a);
   if(dt>.04)print('===Tvaal neural net prototype v2.35===');
   if(dt>.13)print('Interface load...ok');
@@ -4538,25 +4549,53 @@ function terminalText(p,session,ctrl,t){
     print('Computing Neural Data'+'.'.repeat(1+dots),paper);
   }
   if(t>=pass.error){print('');print('ERROR - UNABLE TO COMPUTE NEURAL DATA',paper)}
-  if(t>=pass.warning){print('');print('===WARNING: CPU OVERHEAT===',warn)}
-  if(t>=pass.done){print('');print('NEURAL DATA COMPUTATION COMPLETE',paper)}
+  const maintenance=session.commands.filter(line=>line.reply&&line.start>=pass.start&&line.start<(takes[take+1]?.start??60));
+  const history=[];
+  for(const line of maintenance){
+    history.push({time:line.start-.075,line});
+    history.push({time:line.end+.046,message:line.reply});
+  }
+  if(pass.warning)history.push({time:pass.warning,message:'===WARNING: CPU OVERHEAT===',color:warn});
+  if(pass.done)history.push({time:pass.done,message:'NEURAL DATA COMPUTATION COMPLETE',color:paper});
+  for(const entry of history.sort((a,b)=>a.time-b.time)){
+    if(t<entry.time)break;
+    if(entry.line) type(entry.line,'tty02 $ ');
+    else print(entry.message,entry.color);
+  }
+  return rows;
+}
+function viewOffset(session,t){
+  let x=0,y=0,trail='';
+  const start=t<19?0:48;
+  for(const hit of session.controls){
+    if(hit.t<start||t<hit.t-.016)continue;
+    const key=hit.key.name;
+    trail+=key;
+    const amount=ii(-.016,.11,t-hit.t);
+    x+=amount*((key==='D')-(key==='A'));
+    y+=amount*((key==='S')-(key==='W'));
+  }
+  return {x,y,trail};
+}
+function terminalText(p,session,ctrl,t){
+  const rows=terminalRows(session,t);
+  const nav=viewOffset(session,t);
+  if(nav.trail)rows.push({str:'pan  ['+nav.trail+']    x='+Math.round(nav.x)+'  y='+Math.round(nav.y),color:'#9cb1c4'});
+  const live=t>=29&&t<46.86;
+  const size=live?27:22, leading=live?34:26;
+  // Leave the bottom edge clear of the laptop bezel in the combined shot.
+  const visible=rows.slice(live?-16:-22);
   p.save();
   p.textAlign='left';
-  p.font='bold 22px Menlo,Consolas,monospace';
-  function text(str,x,y,color,width){
-    p.shadowBlur=3;p.shadowColor=color+'69';p.fillStyle=color;
-    p.fillText(str,x,y,width);
-  }
-  rows.forEach(({str,color},j)=>text(str,39,46+j*26,color,1068));
-  // The extra maintenance shell is transient. It cannot overwrite the transcript.
-  const aux=session.commands.find(line=>line.aux&&t>=line.start-.08&&t<line.end+.29);
-  if(aux){
-    p.fillStyle='rgba(6,14,21,.88)';p.shadowBlur=0;
-    p.fillRect(23,538,1106,88);
-    const n=aux.strokes.filter(hit=>t>=hit.t-.016).length;
-    text('tty02 $ '+aux.text.slice(0,n)+(t<aux.end?'▌':''),39,571,paper,1030);
-    if(t>aux.end+.03)text(aux.reply,39,601,dim,1030);
-  }
+  p.font='bold '+size+'px Menlo,Consolas,monospace';
+  visible.forEach(({str,color},j)=>{
+    const current=j===visible.length-1;
+    p.globalAlpha=live&&!current&&j<4?.64+j*.085:1;
+    p.shadowBlur=current?4:2;
+    p.shadowColor=color+'69';
+    p.fillStyle=color;
+    p.fillText(str,39,46+j*leading,1068);
+  });
   p.restore();
 }
 
@@ -4566,14 +4605,15 @@ function memoryField(p,session,ctrl,t){
   const nx=79,ny=38,stride=13,step=17;
   const field=session.field??=(new Float32Array(nx*ny));
   field.fill(0);
-  const offset=(t-46)*.73, sweep=ctrl.x*9;
+  const nav=viewOffset(session,t);
+  const offset=(t-46)*.73, sweep=ctrl.x*9+nav.x*2.4;
   for(let path=0;path<13;path++){
     const phase=path*2.39996, radius=10+5*ha(phase*2.14);
     for(let j=0;j<275;j++){
       const k=j/274, r=radius*(.25+k*.95);
       const a=phase+2.81*k+.28*En(8*k+phase+offset)+.08*offset;
       const x=38+2.25*r*ha(a)+3*En(k*16+phase+offset*.83)+sweep;
-      const y=18+r*En(a)+2.8*ha(k*19+phase+offset*.39)+ctrl.z*4;
+      const y=18+r*En(a)+2.8*ha(k*19+phase+offset*.39)+ctrl.z*4+nav.y*1.8;
       const pulse=.5+.5*En(16*k-offset*3+phase);
       const strength=.31+.45*pulse+.23*En(phase*13+87*k);
       for(let b=-2;b<=2;b++)for(let h=-2;h<=2;h++){
@@ -4604,6 +4644,11 @@ function memoryField(p,session,ctrl,t){
         p.fillText('0123456789ABCDEF'[code%16],X+2,Y+14);
       }
     }
+  }
+  if(nav.trail){
+    p.fillStyle='#09131eed';p.fillRect(0,594,414,52);
+    p.fillStyle='#e2c49a';p.font='bold 22px Menlo,monospace';
+    p.fillText('pan ['+nav.trail+']  x='+Math.round(nav.x)+'  y='+Math.round(nav.y),18,627);
   }
   p.textAlign='left';
 }
@@ -4751,14 +4796,12 @@ function sessionCamera(t){
   if(t<21.08)return 2;
   if(t<23.65)return 5;
   if(t<26.2)return 1;
-  if(t<29.04)return 4;
-  if(t<31.17)return 3;
-  if(t<33.73)return 1;
-  if(t<35.45)return 4;
-  if(t<38.2)return 2;
-  if(t<40.5)return 1;
-  if(t<42.86)return 3;
-  if(t<44.79)return 1;
+  if(t<28.97)return 4;
+  if(t<31.26)return 5;
+  if(t<35.35)return 4;
+  if(t<40.42)return 5;
+  if(t<42.85)return 4;
+  if(t<44.92)return 5;
   if(t<49.45)return 4;
   if(t<51.66)return 6;
   if(t<54.5)return 5;

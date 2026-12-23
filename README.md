@@ -4,10 +4,11 @@ Mở [index.html](index.html) bằng trình duyệt hỗ trợ WebGL 2 để xem
 
 ## V7 · Neural Lab
 
-Cảnh dài 60 giây bắt đầu khi TEST-61 đã ngồi vào bàn. Robot nhập lệnh, xoay cần điều khiển và bấm nút. Màn hình mô phỏng hai lần xử lý `rawcap001.dat`. Lần đầu báo lỗi. Lần thứ hai cảnh báo quá nhiệt rồi trả kết quả. Các lệnh bổ sung trong cửa sổ `tty02` được viết riêng cho những đoạn cận cảnh tay gõ. Mọi lệnh chỉ hiển thị trong hoạt ảnh.
+Cảnh dài 60 giây bắt đầu khi TEST-61 đã ngồi vào bàn. Robot nhập lệnh, xoay cần điều khiển và bấm nút. Màn hình mô phỏng hai lần xử lý `rawcap001.dat`. Lần đầu báo lỗi. Lần thứ hai cảnh báo quá nhiệt rồi trả kết quả. Các lệnh có dấu nhắc `tty02 $` là nội dung viết thêm cho những đoạn chỉ thấy tay gõ. Mọi lệnh chỉ hiển thị trong hoạt ảnh.
 
 - Bấm **R** để phát từ đầu với góc máy tự động. Dùng **Space** để dừng hoặc tiếp tục khi con trỏ ở trên cảnh 3D. Bấm **M** hoặc nút loa để bật và tắt tiếng gõ, tiếng bíp và giọng máy. Trình duyệt cần một lần tương tác để phát âm thanh. Tất cả âm thanh đều chạy ngoại tuyến.
 - Bấm **2** để theo dõi bàn tay, **5** để đọc màn hình hoặc **6** để xem cả hai. Chọn **Auto** để trở lại các góc quay theo trình tự.
+- Từ **00:29** đến **00:45**, sáu lệnh phụ hiện từng ký tự và trả kết quả sau khi nhấn Enter. Chọn **Cả hai** để xem tay và chữ cùng lúc, hoặc **Màn hình** để đọc lại lịch sử lệnh.
 - Tua đến **00:08** để nghe báo lỗi, **00:14** để xem thao tác trên cần, **00:27** để xem lệnh chạy lại, **00:34** để nghe cảnh báo nhiệt và **00:45** để thấy kết quả. Bấm **1×** hai lần để xem ở tốc độ **0,25×**.
 - Chọn **Auto** và phát từ **00:49** ở tốc độ **1×** để nghe TEST-61 nói “That’s it” rồi “That’s me” ở giây 50 và 56. Dải đèn trên mặt robot chuyển động theo biên độ của giọng tổng hợp.
 - Muốn xem cảnh kéo ghế, chọn **V6** hoặc mở [bản V6 ngoại tuyến](TEST-61-V6.html).
